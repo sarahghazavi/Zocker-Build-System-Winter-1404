@@ -64,7 +64,7 @@ CMD /app/application
 Build the image:
 
 ```bash
-sudo ./zocker build \
+sudo ./build/zocker build \
   -t example-image \
   -f Zockerfile \
   --build-arg BUILD_MODE=release
@@ -73,7 +73,7 @@ sudo ./zocker build \
 Run the image:
 
 ```bash
-sudo ./zocker run example-image
+sudo ./build/zocker run example-image
 ```
 
 ---
@@ -101,10 +101,10 @@ Only the final stage is stored as the resulting image, reducing unnecessary buil
 ## 🗂️ Image Management
 
 ```bash
-sudo ./zocker images
-sudo ./zocker history example-image
-sudo ./zocker rmi example-image
-sudo ./zocker prune
+sudo ./build/zocker images
+sudo ./build/zocker history example-image
+sudo ./build/zocker rmi example-image
+sudo ./build/zocker prune
 ```
 
 These commands list images, display build history, remove an image, and delete unused layers.
@@ -116,14 +116,35 @@ These commands list images, display build history, remove an image, and delete u
 Clone the repository:
 
 ```bash
-git clone git@github.com:sarahghazavi/Zocker-Build-System-Winter-1404.git
+git clone --recurse-submodules https://github.com/sarahghazavi/Zocker-Build-System-Winter-1404.git
 cd Zocker-Build-System-Winter-1404
 ```
 
-Compile the project:
+The C source lives in the `zocker/` Git submodule, maintained in the
+[team source repository](https://github.com/ArashGhavami/zocker/tree/55f6a3f095c1c94f8aac20e9bd20303b53a00993).
+It is pinned to commit `55f6a3f095c1c94f8aac20e9bd20303b53a00993` to reproduce
+this project version. Do not use `git submodule update --remote` for this build.
+
+For an existing checkout, retrieve the pinned source with:
+
+```bash
+git submodule update --init --recursive
+```
+
+Compile from this repository's root on **Linux**:
 
 ```bash
 make
+```
+
+The executable is `build/zocker`. All usage examples in this README run
+from the repository root. Compilation does not invoke `sudo` or grant file
+capabilities; commands that mount filesystems are run with `sudo` explicitly.
+
+To remove the generated executable:
+
+```bash
+make clean
 ```
 
 ---
